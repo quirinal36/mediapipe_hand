@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Face Block Burst</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section class="hud">
+      <div class="hud-card">
+        <span class="label">TIME</span>
+        <strong id="timeValue">30.0</strong>
+      </div>
+      <div class="hud-card">
+        <span class="label">SCORE</span>
+        <strong id="scoreValue">0</strong>
+      </div>
+    </section>
+
+    <section class="stage">
+      <video id="video" autoplay playsinline muted></video>
+      <canvas id="gameCanvas"></canvas>
+
+      <div class="overlay" id="startOverlay">
+        <div class="panel">
+          <p class="eyebrow">MEDIAPIPE FACE GAME</p>
+          <h1>입으로 블록을 깨보세요</h1>
+          <p class="description">
+            30초 동안 떨어지는 블록을 입으로 맞추면 점수가 올라갑니다. 입을 크게 벌려 초록 가이드가 켜지면 먹을 수 있어요.
+          </p>
+          <button id="startButton" class="primary-button">게임 시작</button>
+          <p class="hint">카메라 권한을 허용해 주세요.</p>
+        </div>
+      </div>
+
+      <div class="overlay hidden" id="endOverlay">
+        <div class="panel">
+          <p class="eyebrow">RESULT</p>
+          <h1>시간 종료</h1>
+          <p class="description">최종 점수는 <strong id="finalScore">0</strong>점입니다.</p>
+          <button id="restartButton" class="primary-button">다시하기</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/face_mesh.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
