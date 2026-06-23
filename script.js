@@ -5,8 +5,10 @@ const BLOCK_MIN_SPEED = 180;
 const BLOCK_MAX_SPEED = 300;
 const MOUTH_RADIUS_MIN = 18;
 const MOUTH_GUIDE_RADIUS = 24;
-const BLOCK_FILL = '#f4a261';
-const BLOCK_STROKE = '#e76f51';
+const BLOCK_FILL = '#ffb15c';
+const BLOCK_STROKE = '#f08a5d';
+const BACKGROUND_GRADIENT_TOP = '#09111c';
+const BACKGROUND_GRADIENT_BOTTOM = '#15263a';
 
 const video = document.getElementById('video');
 const canvas = document.getElementById('gameCanvas');
@@ -161,8 +163,8 @@ function drawScene() {
     ctx.drawImage(video, 0, 0, canvasWidth, canvasHeight);
   } else {
     const gradient = ctx.createLinearGradient(0, 0, canvasWidth, canvasHeight);
-    gradient.addColorStop(0, '#dff3f5');
-    gradient.addColorStop(1, '#c6dde2');
+    gradient.addColorStop(0, BACKGROUND_GRADIENT_TOP);
+    gradient.addColorStop(1, BACKGROUND_GRADIENT_BOTTOM);
     ctx.fillStyle = gradient;
     ctx.fillRect(0, 0, canvasWidth, canvasHeight);
   }
@@ -188,7 +190,7 @@ function drawScene() {
   if (mouthPoint) {
     ctx.beginPath();
     ctx.arc(mouthPoint.x, mouthPoint.y, MOUTH_GUIDE_RADIUS, 0, Math.PI * 2);
-    ctx.strokeStyle = mouthOpenEnough ? 'rgba(47, 143, 131, 0.9)' : 'rgba(18, 33, 43, 0.18)';
+    ctx.strokeStyle = mouthOpenEnough ? 'rgba(71, 199, 182, 0.95)' : 'rgba(233, 241, 251, 0.2)';
     ctx.lineWidth = 3;
     ctx.setLineDash([8, 6]);
     ctx.stroke();
@@ -196,7 +198,7 @@ function drawScene() {
 
     ctx.beginPath();
     ctx.arc(mouthPoint.x, mouthPoint.y, mouthRadius + 18, 0, Math.PI * 2);
-    ctx.strokeStyle = 'rgba(47, 143, 131, 0.45)';
+    ctx.strokeStyle = 'rgba(71, 199, 182, 0.42)';
     ctx.lineWidth = 3;
     ctx.setLineDash([8, 6]);
     ctx.stroke();
@@ -204,12 +206,12 @@ function drawScene() {
 
     ctx.beginPath();
     ctx.arc(mouthPoint.x, mouthPoint.y, mouthRadius + 10, 0, Math.PI * 2);
-    ctx.fillStyle = 'rgba(47, 143, 131, 0.18)';
+    ctx.fillStyle = 'rgba(71, 199, 182, 0.16)';
     ctx.fill();
 
     ctx.beginPath();
     ctx.arc(mouthPoint.x, mouthPoint.y, mouthRadius, 0, Math.PI * 2);
-    ctx.fillStyle = '#2f8f83';
+    ctx.fillStyle = '#47c7b6';
     ctx.fill();
   }
 }

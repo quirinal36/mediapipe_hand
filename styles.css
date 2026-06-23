@@ -1,15 +1,15 @@
 :root {
-  --bg-1: #eef6f8;
-  --bg-2: #dcecf0;
-  --panel: rgba(255, 255, 255, 0.78);
-  --panel-border: rgba(22, 40, 52, 0.08);
-  --text: #12212b;
-  --muted: #5d6d78;
-  --accent: #2f8f83;
-  --accent-dark: #22695f;
-  --block: #f4a261;
-  --block-dark: #e76f51;
-  --shadow: 0 18px 50px rgba(31, 52, 64, 0.14);
+  --bg-1: #07111f;
+  --bg-2: #0d1b2a;
+  --panel: rgba(10, 18, 30, 0.78);
+  --panel-border: rgba(172, 194, 220, 0.12);
+  --text: #e8f1fb;
+  --muted: #9fb1c3;
+  --accent: #47c7b6;
+  --accent-dark: #2f8f83;
+  --block: #ffb15c;
+  --block-dark: #f08a5d;
+  --shadow: 0 22px 60px rgba(0, 0, 0, 0.38);
 }
 
 * {
@@ -26,7 +26,8 @@ body {
   font-family: "Segoe UI", "Noto Sans KR", sans-serif;
   color: var(--text);
   background:
-    radial-gradient(circle at top, rgba(255, 255, 255, 0.8), transparent 42%),
+    radial-gradient(circle at top, rgba(71, 199, 182, 0.16), transparent 36%),
+    radial-gradient(circle at bottom right, rgba(240, 138, 93, 0.12), transparent 28%),
     linear-gradient(160deg, var(--bg-1), var(--bg-2));
 }
 
@@ -73,7 +74,7 @@ body {
   overflow: hidden;
   border-radius: 28px;
   border: 1px solid var(--panel-border);
-  background: rgba(255, 255, 255, 0.35);
+  background: rgba(6, 12, 20, 0.58);
   box-shadow: var(--shadow);
 }
 
@@ -99,8 +100,8 @@ body {
   inset: 0;
   display: grid;
   place-items: center;
-  background: rgba(245, 250, 251, 0.32);
-  backdrop-filter: blur(5px);
+  background: rgba(4, 8, 14, 0.28);
+  backdrop-filter: blur(7px);
 }
 
 .overlay.hidden {
@@ -113,7 +114,7 @@ body {
   text-align: center;
   border-radius: 24px;
   border: 1px solid var(--panel-border);
-  background: rgba(255, 255, 255, 0.88);
+  background: rgba(9, 16, 28, 0.9);
   box-shadow: var(--shadow);
 }
 
@@ -121,7 +122,7 @@ body {
   margin: 0 0 10px;
   font-size: 12px;
   letter-spacing: 0.22em;
-  color: var(--accent-dark);
+  color: var(--accent);
 }
 
 .panel h1 {
@@ -142,10 +143,10 @@ body {
   border-radius: 999px;
   font-size: 16px;
   font-weight: 700;
-  color: white;
+  color: #051119;
   background: linear-gradient(135deg, var(--accent), var(--accent-dark));
   cursor: pointer;
-  box-shadow: 0 14px 28px rgba(47, 143, 131, 0.28);
+  box-shadow: 0 14px 28px rgba(71, 199, 182, 0.24);
 }
 
 .primary-button:hover {
